@@ -1,0 +1,99 @@
+#hangar,#selectCraft,.rotor [data-a=g],#game:not(.rotor) [data-a=hover]{display:none}
+#game:not(.playing):not(.hangar):not(.photograph) #selectCraft{display:flex;position:absolute;left:var(--edge);top:clamp(142px,21vh,218px);font-weight:bold;background:#0d2134bf;padding:10px 14px;border-radius:6px}
+.points{display:grid;gap:7px;grid-template-columns:repeat(2,1fr);margin:7px 0}
+.points button{background:#ffffff0a;border:1px solid #ffffff26;border-radius:6px;padding:10px;font-size:15px}
+.points button.on,.points button:hover{border-color:#ffbf57;color:#ffbf57}
+.hangar{--edge:clamp(24px,4.15vw,95px);--top:clamp(20px,4.25vh,64px);--amber:#ffc04b;--slot:clamp(108px,min(16vh,10vw),220px)}
+.hangar :is(#mission,#place,#startArea,#hud,#thrust,#mini){display:none}
+.hangar #scene{cursor:grab}.hangar #scene:active{cursor:grabbing}
+.hangar #hangar{display:block;position:absolute;inset:0;pointer-events:none}
+.hangar #shade{background:linear-gradient(0deg,#041222ee 0%,#05182cc9 13%,#03162600 39%),linear-gradient(90deg,#0516289e 0%,#05182b7e 17%,#0b213614 38%,transparent 61%),linear-gradient(#071d3448,transparent 22%)}
+.hangar #brand span{font-size:14px;letter-spacing:3px}
+.hangar #tools button{background:#071d3457;width:41px;height:41px;border-color:#ffffff70}
+.info{position:absolute;top:42%;transform:translateY(-50%);left:var(--edge);text-shadow:0 3px 18px #1020314a}
+.eyeline,.description,.traits,.hangarLine,#pickerHead,#loc,.aircard>div,#depart{display:flex;align-items:center}
+.eyeline{color:var(--amber);font:800 clamp(12px,1.04vw,21px) Arial,sans-serif;letter-spacing:.18em;gap:11px}
+.eyeline i{width:clamp(22px,2.6vw,54px);height:3px;background:var(--amber);transform:skew(-23deg)}
+#type{font:1000 clamp(65px,min(8.55vw,14.8vh),180px)/.96 "Arial Black",Arial,sans-serif;letter-spacing:-.035em;transform:skew(-10deg) scaleX(1.015);transform-origin:left bottom;margin:1.4vh 0 2vh -.067em}
+.description{gap:clamp(12px,1.1vw,24px);font-size:clamp(15px,1.35vw,28px);letter-spacing:2px}
+.description b{font-size:1.48em;font-weight:700}
+.description span{line-height:1.05;border-left:1px solid #fff9;padding-left:clamp(12px,1.1vw,24px);color:#eef4ff}
+.traits{margin-top:1.8vh;gap:9px;letter-spacing:1.6px;color:#f0f5fb;font-size:clamp(13px,1.07vw,22px)}
+#hangar svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;width:1.34em;height:1.34em;flex-shrink:0}
+.traits svg{color:var(--amber)}
+#flightLine{position:absolute;bottom:max(env(safe-area-inset-bottom),5vh);left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));display:grid;grid-template-columns:minmax(0,1fr) 21%;column-gap:2.35vw;row-gap:clamp(10px,1.75vh,26px)}
+.hangarLine{grid-column:1/-1;justify-content:space-between;color:white;letter-spacing:1.2px;text-shadow:0 1px 7px #0c131b8f}
+#pickerHead{gap:16px;font-weight:700;font-size:clamp(16px,1.24vw,24px)}
+#counter{font:600 .75em Arial,sans-serif;letter-spacing:.125em;color:#daebffcf}
+#loc{gap:9px;color:#f3f9ff;font-size:clamp(13px,1.03vw,20px)}
+#types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(7px,.9vw,20px)}
+#flightLine button{pointer-events:auto}
+.aircard,#selectRoute{background:linear-gradient(156deg,#4e6e8496,#172e4391 75%);border:1px solid #c1ddf348;border-radius:8px;backdrop-filter:blur(14px)}
+.aircard{height:var(--slot);flex-direction:column;justify-content:space-evenly;position:relative;overflow:hidden}
+.aircard img{object-fit:contain;width:90%;height:55%;filter:drop-shadow(0 6px 3px #04162669) brightness(1.16)}
+.aircard>div{justify-content:space-between;gap:3px;width:82%;font-size:clamp(14px,1.18vw,23px)}
+.aircard b{font-family:Arial,sans-serif;letter-spacing:.4px;font-weight:850}
+.aircard span{font-size:clamp(11px,.87vw,18px);color:#c9d8e8}
+.aircard[aria-pressed=true]{background:linear-gradient(148deg,#b989425c,#5b492642);border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber);color:var(--amber)}
+.aircard[aria-pressed=true] span{color:inherit}
+.aircard i{display:none;position:absolute;top:0;right:0;background:var(--amber);width:25px;height:21px;color:#162535;border-radius:0 0 0 8px;text-shadow:none}
+.aircard[aria-pressed=true] i{display:grid;place-items:center}
+#hangar .aircard i svg{width:16px;height:16px;stroke-width:3}
+#depart{height:var(--slot);flex-direction:column;gap:10%;justify-content:space-between}
+#depart button{width:100%;border-radius:8px;white-space:nowrap}
+#selectRoute{height:39%;gap:.62vw;padding:0 6%;font-size:clamp(13px,1.13vw,22px);letter-spacing:1px}
+#selectRoute svg:first-child{color:var(--amber)}
+#selectRoute #skyName{margin-left:auto;color:#d3e0ee;font-size:.84em}
+#selectRoute svg:last-child{width:1.03em}
+#launch{height:51%;padding:0 8%;font-size:clamp(19px,1.55vw,34px);color:#142336;letter-spacing:.14em;background:linear-gradient(105deg,#ffca61,#ffae1a);gap:8%}
+#hangar #launch svg{width:1.18em;stroke-width:2.2}
+@media(hover:hover){.aircard:hover,#selectRoute:hover,.hangar #tools button:hover{background-color:#76aaca52;border-color:#fff9}#launch:hover{background:#ffca5d;transform:translateY(-2px)}.aircard:hover{transform:translateY(-3px)}}
+@media(max-width:1100px){
+ .aircard span{display:none}.aircard>div{justify-content:center}.aircard i{width:19px;height:17px}#hangar .aircard i svg{width:13px}
+}
+@media(max-aspect-ratio:102/100){
+ .hangar{--slot:clamp(67px,10vh,134px);--edge:4.3vw;--top:max(env(safe-area-inset-top),3.2vh)}
+ .hangar #tools{gap:6px}.hangar #tools button{width:clamp(31px,8vw,41px);height:clamp(31px,8vw,41px)}.hangar #tools svg{width:18px;height:18px}
+ .hangar #shade{background:linear-gradient(#051b3773,#10233755 23%,transparent 43%,transparent 57%,#041525b0 78%,#041425 100%)}
+ .info{top:14.7%;transform:none}.eyeline{font-size:clamp(11px,2.4vw,17px)}#type{font-size:min(15vw,9.3vh);margin:1vh 0 1.2vh}
+ .description{font-size:clamp(13px,3.1vw,21px)}.description b{font-size:1.25em}.traits{display:none}
+ #flightLine{grid-template-columns:100%;gap:1.5vh;bottom:max(4vh,env(safe-area-inset-bottom))}
+ #pickerHead{font-size:14px;gap:7px}#loc{font-size:11px;gap:5px;letter-spacing:.4px}
+ #types{gap:5px}.aircard img{height:51%;width:95%}.aircard>div{font-size:clamp(12px,3.2vw,16px)}.aircard{border-radius:6px}.aircard i{width:15px;height:14px}
+ #depart{flex-direction:row;gap:2%;height:clamp(46px,6.8vh,76px)}#depart button{height:100%;padding:0 3%;gap:4px}
+ #selectRoute{font-size:clamp(12px,3.1vw,20px)}
+ #launch{font-size:clamp(16px,4vw,26px);letter-spacing:.07em}
+}
+@media(max-width:680px){
+ .hangar #brand span{display:none}.hangar #brand svg{width:34px}.hangar #brand strong{font-size:16px;margin-left:0}.hangar #brand{gap:5px;height:32px}
+}
+@media(max-width:372px){.hangar #brand svg{width:26px}.hangar #brand strong{font-size:14px}#skyName{display:none}#depart #selectRoute{gap:7px}}
+@media(max-height:590px) and (min-aspect-ratio:103/100){
+ .hangar{--slot:clamp(58px,18.5vh,106px);--edge:3.5vw;--top:4vh}
+ .hangar #brand{height:30px}.hangar #brand svg{width:34px}.hangar #brand strong{font-size:16px}.hangar #brand span{font-size:11px}
+ .hangar #tools{gap:7px}.hangar #tools button{width:32px;height:32px}.hangar #tools svg{width:17px}
+ .eyeline{font-size:10px}.description{font-size:12px}.description b{font-size:15px}#type{font-size:min(8.5vw,14vh)}.traits{font-size:11px}
+ #flightLine{row-gap:6px;column-gap:1.5vw;grid-template-columns:minmax(0,1fr) 23%}#pickerHead{font-size:12px}#loc{font-size:11px}#types{gap:6px}
+ .aircard>div{font-size:12px}#selectRoute{font-size:11px}#launch{font-size:14px;letter-spacing:.07em}.aircard,#depart button{border-radius:6px}
+}
+@media(max-width:700px) and (orientation:landscape){#skyName{display:none}#selectRoute{gap:7px}}
+
+
+#load{background:linear-gradient(0deg,#051325db 0%,#051b3580 30%,transparent 58%),url('cover.webp') 58% center/cover,#102638;justify-content:flex-end;padding-bottom:max(8vh,env(safe-area-inset-bottom));backdrop-filter:none;text-shadow:0 2px 10px #06112161}
+@media(orientation:portrait){#load{background-size:auto,auto 73%;background-repeat:no-repeat;background-position:center,58% top;background-color:#061528}}
+#compare{display:grid;gap:clamp(5px,.9vh,12px);width:clamp(218px,19vw,380px);font-size:clamp(12px,.99vw,21px);text-shadow:0 1px 5px #031a32;line-height:1.13;margin-top:2.5vh}
+#compare div{display:grid;grid-template-columns:2.65em 1fr 5em;gap:.7em;align-items:center}
+#compare i{height:.32em;background:#0c2139a3;box-shadow:0 1px 1px #ffffff40;transform:skewX(-23deg)}
+#compare em{display:block;height:100%;background:var(--amber)}
+#compare b{font-family:Arial,sans-serif;letter-spacing:.045em;font-variant-numeric:tabular-nums}
+#compare small{font-size:.83em;opacity:.9;letter-spacing:0}
+#compare span{letter-spacing:.12em}
+@media(max-aspect-ratio:102/100){
+ #compare{position:fixed;top:17vh;right:2.3vw;margin:0;width:36vw;font-size:clamp(10px,2.52vw,16px);gap:1vh}
+ #compare div{gap:.34em;grid-template-columns:2.4em 1fr 4.8em}
+}
+@media(max-height:590px) and (min-aspect-ratio:103/100){
+ #compare{margin-top:1.7vh;width:clamp(162px,24vw,218px);font-size:10px;gap:4px}
+ .info{top:41%}.traits{display:none}
+}
+@media(max-height:360px) and (orientation:landscape){.eyeline{display:none}#compare{gap:2px}}
